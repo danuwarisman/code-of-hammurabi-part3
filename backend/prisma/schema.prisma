@@ -1,0 +1,21 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Law {
+  id        Int      @id @default(autoincrement())
+  pasalNum  Int      @unique
+  title     String
+  caste     String
+  text      String
+  logic     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("laws")
+}
